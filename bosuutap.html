@@ -12,13 +12,11 @@
     :root {
       --bg-50: #090c09;
       --bg-100: #101611;
-      --bg-200: #172018;
       --bg-300: #253327;
       --fg-50: #f7f5ef;
       --fg-200: #cec5b4;
       --fg-300: #aea390;
       --fg-400: #877d6c;
-      --fg-950: #090c0a;
       --primary-300: #f5c96b;
       --primary-400: #e7b042;
       --primary-500: #d59924;
@@ -41,7 +39,6 @@
     }
     .wrap { max-width: 1280px; margin: 0 auto; padding: 0 1.25rem; }
 
-    /* Header */
     .site-header {
       position: sticky; top: 0; z-index: 50;
       border-bottom: 1px solid rgba(37, 51, 39, 0.7);
@@ -81,14 +78,6 @@
       font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.14em;
       color: var(--primary-300);
     }
-    .btn-gold {
-      display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
-      border-radius: 0.75rem; border: none; cursor: pointer; text-decoration: none;
-      background: linear-gradient(135deg, var(--primary-400), var(--primary-500));
-      color: var(--fg-950); font-weight: 700; padding: 0.7rem 1.2rem; font-size: 13px;
-      box-shadow: 0 6px 20px rgba(213, 153, 36, 0.22); transition: 0.2s;
-    }
-    .btn-gold:hover { filter: brightness(1.07); transform: translateY(-1px); }
     .btn-dark {
       display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
       border-radius: 0.75rem; cursor: pointer; text-decoration: none;
@@ -97,45 +86,6 @@
     }
     .btn-dark:hover { border-color: rgba(213, 153, 36, 0.5); color: var(--primary-300); }
 
-    /* Form tải ảnh */
-    .upload-panel {
-      border-radius: 1rem; border: 1px solid rgba(213, 153, 36, 0.35);
-      background: rgba(16, 22, 17, 0.9); padding: 1.5rem; margin-top: 1.5rem;
-    }
-    .form-grid {
-      display: grid; grid-template-columns: 1fr; gap: 1.25rem;
-    }
-    @media (min-width: 900px) {
-      .form-grid { grid-template-columns: 320px 1fr; }
-    }
-    .drop-zone {
-      border: 2px dashed rgba(213, 153, 36, 0.45); border-radius: 0.9rem;
-      background: rgba(9, 12, 9, 0.75); min-height: 230px;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      text-align: center; padding: 1rem; cursor: pointer; position: relative; overflow: hidden;
-      transition: 0.2s;
-    }
-    .drop-zone:hover, .drop-zone.dragover {
-      border-color: var(--primary-300); background: rgba(213, 153, 36, 0.08);
-    }
-    .drop-zone img {
-      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
-    }
-    .fields-grid {
-      display: grid; grid-template-columns: 1fr; gap: 0.85rem;
-    }
-    @media (min-width: 640px) {
-      .fields-grid { grid-template-columns: 1fr 1fr; }
-    }
-    label { display: block; font-size: 11px; color: var(--fg-300); margin-bottom: 0.35rem; }
-    input, select, textarea {
-      width: 100%; border-radius: 0.65rem; border: 1px solid rgba(37, 51, 39, 0.9);
-      background: rgba(9, 12, 9, 0.85); color: var(--fg-50); padding: 0.65rem 0.85rem;
-      font-family: inherit; font-size: 13px; outline: none;
-    }
-    input:focus, select:focus, textarea:focus { border-color: var(--primary-400); }
-
-    /* Filter & Grid */
     .filter-bar {
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
       gap: 0.75rem; margin: 2rem 0 1.25rem;
@@ -167,21 +117,8 @@
       width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease;
     }
     .art-card:hover .art-thumb img { transform: scale(1.05); }
-    .tag-user {
-      position: absolute; left: 0.7rem; top: 0.7rem;
-      background: rgba(213, 153, 36, 0.92); color: #090c0a;
-      font-size: 10px; font-weight: 700; padding: 0.2rem 0.55rem; border-radius: 0.4rem;
-    }
-    .btn-del {
-      position: absolute; right: 0.7rem; top: 0.7rem;
-      width: 2rem; height: 2rem; border-radius: 0.5rem; border: 1px solid rgba(255,255,255,0.15);
-      background: rgba(9, 12, 9, 0.8); color: #f87171; cursor: pointer;
-      display: flex; align-items: center; justify-content: center;
-    }
-    .btn-del:hover { background: #7f1d1d; color: #fff; }
     .art-body { padding: 1.1rem; flex: 1; display: flex; flex-direction: column; }
 
-    /* Lightbox xem ảnh lớn */
     .modal {
       position: fixed; inset: 0; z-index: 100; background: rgba(0, 0, 0, 0.88);
       display: none; align-items: center; justify-content: center; padding: 1.25rem;
@@ -222,78 +159,14 @@
   </header>
 
   <main class="wrap" style="padding-top: 2.5rem; padding-bottom: 4.5rem;">
-    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:1rem;">
-      <div>
-        <span class="badge"><i class="ri-gallery-line"></i> Kho lưu trữ số mở rộng</span>
-        <h1 class="font-heading" style="margin:0.75rem 0 0; font-size:clamp(28px, 4vw, 42px);">Bộ sưu tập di sản văn hoá Cơ Tu</h1>
-        <p style="margin:0.5rem 0 0; font-size:13.5px; color:var(--fg-300); max-width:42rem;">
-          Toàn bộ hiện vật tiêu biểu của bảo tàng và các hình ảnh tư liệu do bạn tự tải lên sẽ được lưu trữ trực tiếp tại đây.
-        </p>
-      </div>
-      <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
-        <button type="button" id="toggleFormBtn" class="btn-gold"><i class="ri-image-add-line"></i> Thêm ảnh mới vào bộ sưu tập</button>
-        <button type="button" id="exportBtn" class="btn-dark" title="Tải file sao lưu dữ liệu"><i class="ri-download-2-line"></i> Xuất dữ liệu</button>
-      </div>
+    <div>
+      <span class="badge"><i class="ri-gallery-line"></i> Di sản vật thể tiêu biểu</span>
+      <h1 class="font-heading" style="margin:0.75rem 0 0; font-size:clamp(28px, 4vw, 42px);">Bộ sưu tập di sản văn hoá Cơ Tu</h1>
+      <p style="margin:0.5rem 0 0; font-size:13.5px; color:var(--fg-300); max-width:44rem;">
+        Khám phá toàn bộ hiện vật kiến trúc, nhạc cụ, trang phục, nghề đan lát và tư liệu đời sống của đồng bào Cơ Tu Tây Giang.
+      </p>
     </div>
 
-    <!-- Khu vực tải ảnh lên -->
-    <section class="upload-panel" id="uploadPanel">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
-        <h2 class="font-heading" style="margin:0; font-size:20px; color:var(--primary-300);">Tải lên hình ảnh hiện vật / tư liệu mới</h2>
-        <span style="font-size:11px; color:var(--fg-400);">Hỗ trợ JPG, PNG, WEBP · Tự động lưu vào trình duyệt</span>
-      </div>
-
-      <form id="uploadForm" class="form-grid">
-        <div>
-          <div class="drop-zone" id="dropZone">
-            <input type="file" id="fileInput" accept="image/*" style="display:none;" />
-            <i class="ri-upload-cloud-2-line" style="font-size:32px; color:var(--primary-300);"></i>
-            <div style="font-size:13px; font-weight:600; margin-top:0.5rem;">Nhấp chọn ảnh hoặc kéo thả vào đây</div>
-            <div style="font-size:11px; color:var(--fg-400); margin-top:0.25rem;">Ảnh sẽ tự động tối ưu kích thước khi lưu</div>
-            <img id="previewImg" alt="" style="display:none;" />
-          </div>
-        </div>
-
-        <div>
-          <div class="fields-grid">
-            <div>
-              <label>Tên hiện vật / Tiêu đề ảnh *</label>
-              <input type="text" id="artTitle" required placeholder="Ví dụ: Điệu múa Tân tung da dá" />
-            </div>
-            <div>
-              <label>Nhóm danh mục *</label>
-              <select id="artCat">
-                <option value="Kiến trúc">Kiến trúc</option>
-                <option value="Nhạc cụ">Nhạc cụ</option>
-                <option value="Trang phục">Trang phục</option>
-                <option value="Đan lát">Đan lát</option>
-                <option value="Lễ hội & Đời sống">Lễ hội &amp; Đời sống</option>
-              </select>
-            </div>
-            <div>
-              <label>Tên tiếng Anh / Ghi chú phụ</label>
-              <input type="text" id="artSub" placeholder="Ví dụ: Traditional Co Tu Dance" />
-            </div>
-            <div>
-              <label>Không gian trưng bày / Địa điểm</label>
-              <input type="text" id="artLoc" placeholder="Ví dụ: Sân Nhà Gươl Tây Giang" />
-            </div>
-          </div>
-
-          <div style="margin-top:0.85rem;">
-            <label>Mô tả câu chuyện hiện vật</label>
-            <textarea id="artDesc" rows="3" placeholder="Ghi chú chất liệu, ý nghĩa văn hoá hoặc nguồn gốc hình ảnh..."></textarea>
-          </div>
-
-          <div style="margin-top:1rem; display:flex; align-items:center; justify-content:space-between; gap:0.75rem; flex-wrap:wrap;">
-            <span id="saveMsg" style="font-size:12px; color:#8fd3ae;"></span>
-            <button type="submit" class="btn-gold"><i class="ri-save-3-line"></i> Lưu vào Bộ sưu tập</button>
-          </div>
-        </div>
-      </form>
-    </section>
-
-    <!-- Bộ lọc danh mục -->
     <div class="filter-bar">
       <div style="display:flex; flex-wrap:wrap; gap:0.45rem;" id="catFilters">
         <button type="button" class="filter-pill active" data-cat="all">Tất cả hiện vật</button>
@@ -306,11 +179,9 @@
       <div class="font-label" id="totalCount" style="font-size:11px; color:var(--fg-400);"></div>
     </div>
 
-    <!-- Lưới hiển thị bộ sưu tập -->
     <div class="gallery-grid" id="galleryGrid"></div>
   </main>
 
-  <!-- Modal xem chi tiết ảnh -->
   <div class="modal" id="imgModal">
     <div class="modal-box">
       <img id="modalImg" src="" alt="" />
@@ -327,184 +198,12 @@
   </div>
 
   <script>
-    // Dữ liệu mặc định có sẵn của bảo tàng
-    const defaultCollection = [
-      {
-        id: 'def-guol',
-        isUser: false,
-        cat: 'Kiến trúc',
-        title: 'Nhà Gươl truyền thống',
-        sub: 'Guol Communal House',
-        loc: 'Sân trung tâm bảo tàng',
-        desc: 'Trái tim của buôn làng Cơ Tu, nơi hội họp, sinh hoạt cộng đồng và lưu giữ những giá trị tinh thần thiêng liêng nhất.',
-        img: 'https://readdy.ai/api/search-image?query=Traditional%20Co%20Tu%20Guol%20communal%20longhouse%20with%20tall%20thatched%20saddle%20shaped%20roof%20and%20carved%20wooden%20pillars%2C%20museum%20display%20photography%2C%20dark%20deep%20forest%20green%20background%2C%20warm%20amber%20museum%20spotlight%2C%20editorial%20high%20detail%2C%20cinematic%20soft%20shadow&width=1200&height=900&seq=cotu-guol-house&orientation=landscape'
-      },
-      {
-        id: 'def-drum',
-        isUser: false,
-        cat: 'Nhạc cụ',
-        title: 'Trống Cơ Tu',
-        sub: 'Co Tu Ceremonial Drum',
-        loc: 'Không gian trưng bày số 02',
-        desc: 'Nhạc cụ gõ bằng gỗ nguyên khối và da trâu căng chốt tre dùng trong các lễ hội mừng lúa mới và điệu múa tân tung da dá.',
-        img: 'https://readdy.ai/api/search-image?query=Traditional%20Co%20Tu%20ceremonial%20wooden%20drum%20with%20stretched%20buffalo%20hide%20and%20bamboo%20pegs%2C%20dark%20deep%20green%20museum%20backdrop%2C%20warm%20golden%20museum%20lighting%2C%20fine%20wood%20texture%20detail%2C%20editorial%20artifact%20photography&width=1200&height=900&seq=cotu-drum-artifact&orientation=landscape'
-      },
-      {
-        id: 'def-basket',
-        isUser: false,
-        cat: 'Đan lát',
-        title: 'Gùi Ba-hieng',
-        sub: 'Ba-hieng Carrying Basket',
-        loc: 'Không gian trưng bày số 03',
-        desc: 'Chiếc gùi đan mây tre ba ngăn nổi tiếng của vùng Ba-hieng, gắn liền với lao động nương rẫy của người đàn ông Cơ Tu.',
-        img: 'https://readdy.ai/api/search-image?query=Traditional%20handwoven%20rattan%20three%20compartment%20carrying%20basket%20with%20shoulder%20straps%2C%20Co%20Tu%20ethnic%20craft%2C%20dark%20deep%20green%20museum%20backdrop%2C%20warm%20amber%20spotlight%2C%20editorial%20artifact%20photography%20high%20detail&width=1200&height=900&seq=cotu-bahieng-basket&orientation=landscape'
-      },
-      {
-        id: 'def-gong',
-        isUser: false,
-        cat: 'Nhạc cụ',
-        title: 'Chiêng đồng Cơ Tu',
-        sub: 'Sacred Bronze Gong',
-        loc: 'Không gian trưng bày số 02',
-        desc: 'Chiêng đồng cổ chạm khắc hoa văn đồng tâm, báu vật linh thiêng trong các nghi lễ của cộng đồng Tây Giang.',
-        img: 'https://readdy.ai/api/search-image?query=Antique%20bronze%20gong%20with%20central%20boss%20and%20concentric%20engraved%20patterns%2C%20patina%20surface%2C%20dark%20deep%20green%20museum%20backdrop%2C%20warm%20amber%20museum%20lighting%2C%20editorial%20artifact%20photography%2C%20high%20detail&width=1200&height=900&seq=cotu-bronze-gong&orientation=landscape'
-      },
-      {
-        id: 'def-cloth',
-        isUser: false,
-        cat: 'Trang phục',
-        title: 'Áo nam thổ cẩm',
-        sub: 'Men’s Brocade Tunic',
-        loc: 'Không gian trưng bày số 04',
-        desc: 'Trang phục dệt tay nhuộm chàm sẫm kết hợp đính hạt cườm trắng tinh xảo của đồng bào Cơ Tu.',
-        img: 'https://readdy.ai/api/search-image?query=Co%20Tu%20ethnic%20men%20brocade%20tunic%20with%20white%20beadwork%20bands%20on%20dark%20indigo%20handwoven%20fabric%2C%20museum%20textile%20display%2C%20dark%20deep%20green%20backdrop%2C%20warm%20golden%20lighting%2C%20editorial%20detail%20photography&width=1200&height=900&seq=cotu-men-brocade&orientation=landscape'
-      }
-    ];
-
-    // IndexedDB lưu trữ ảnh người dùng tải lên
-    const DB_NAME = 'CotuMuseumDB';
-    const STORE_NAME = 'userArtifacts';
-    let userItems = [];
+    let allItems = [];
     let currentFilter = 'all';
-    let selectedBase64 = '';
 
-    function openDB() {
-      return new Promise((resolve, reject) => {
-        const req = indexedDB.open(DB_NAME, 1);
-        req.onupgradeneeded = () => req.result.createObjectStore(STORE_NAME, { keyPath: 'id' });
-        req.onsuccess = () => resolve(req.result);
-        req.onerror = () => reject(req.error);
-      });
-    }
-
-    async function loadUserItems() {
-      const db = await openDB();
-      return new Promise((resolve) => {
-        const tx = db.transaction(STORE_NAME, 'readonly');
-        const req = tx.objectStore(STORE_NAME).getAll();
-        req.onsuccess = () => resolve((req.result || []).sort((a, b) => b.createdAt - a.createdAt));
-      });
-    }
-
-    async function saveUserItem(item) {
-      const db = await openDB();
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(STORE_NAME, 'readwrite');
-        tx.objectStore(STORE_NAME).put(item);
-        tx.oncomplete = () => resolve();
-        tx.onerror = () => reject(tx.error);
-      });
-    }
-
-    async function deleteUserItem(id) {
-      const db = await openDB();
-      return new Promise((resolve) => {
-        const tx = db.transaction(STORE_NAME, 'readwrite');
-        tx.objectStore(STORE_NAME).delete(id);
-        tx.oncomplete = () => resolve();
-      });
-    }
-
-    // Nén ảnh trước khi lưu để tiết kiệm dung lượng và tải nhanh
-    function compressImage(file, maxWidth = 1280, quality = 0.84) {
-      return new Promise((resolve) => {
-        const reader = new FileReader();
-        reader.onload = (e) => {
-          const img = new Image();
-          img.onload = () => {
-            const scale = Math.min(1, maxWidth / img.width);
-            const canvas = document.createElement('canvas');
-            canvas.width = Math.round(img.width * scale);
-            canvas.height = Math.round(img.height * scale);
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-            resolve(canvas.toDataURL('image/jpeg', quality));
-          };
-          img.src = e.target.result;
-        };
-        reader.readAsDataURL(file);
-      });
-    }
-
-    // Kéo thả / Chọn file ảnh
-    const dropZone = document.getElementById('dropZone');
-    const fileInput = document.getElementById('fileInput');
-    const previewImg = document.getElementById('previewImg');
-
-    dropZone.addEventListener('click', () => fileInput.click());
-    dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.classList.add('dragover'); });
-    dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
-    dropZone.addEventListener('drop', async (e) => {
-      e.preventDefault();
-      dropZone.classList.remove('dragover');
-      if (e.dataTransfer.files[0]) await handleFile(e.dataTransfer.files[0]);
-    });
-    fileInput.addEventListener('change', async () => {
-      if (fileInput.files[0]) await handleFile(fileInput.files[0]);
-    });
-
-    async function handleFile(file) {
-      if (!file.type.startsWith('image/')) return;
-      selectedBase64 = await compressImage(file);
-      previewImg.src = selectedBase64;
-      previewImg.style.display = 'block';
-    }
-
-    // Lưu hiện vật mới
-    document.getElementById('uploadForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      if (!selectedBase64) {
-        alert('Vui lòng chọn hoặc kéo thả một hình ảnh trước khi lưu!');
-        return;
-      }
-      const newItem = {
-        id: 'user-' + Date.now(),
-        isUser: true,
-        createdAt: Date.now(),
-        title: document.getElementById('artTitle').value.trim(),
-        cat: document.getElementById('artCat').value,
-        sub: document.getElementById('artSub').value.trim() || 'Tư liệu bổ sung',
-        loc: document.getElementById('artLoc').value.trim() || 'Bộ sưu tập mở rộng',
-        desc: document.getElementById('artDesc').value.trim() || 'Hình ảnh tư liệu được bổ sung vào bộ sưu tập Bảo tàng Cơ Tu.',
-        img: selectedBase64
-      };
-      await saveUserItem(newItem);
-      userItems = await loadUserItems();
-      renderGallery();
-
-      e.target.reset();
-      selectedBase64 = '';
-      previewImg.style.display = 'none';
-      const msg = document.getElementById('saveMsg');
-      msg.textContent = '✓ Đã lưu ảnh vào Bộ sưu tập!';
-      setTimeout(() => { msg.textContent = ''; }, 3500);
-    });
-
-    // Hiển thị lưới ảnh
     function renderGallery() {
       const grid = document.getElementById('galleryGrid');
-      const all = [...userItems, ...defaultCollection];
-      const filtered = all.filter(item => currentFilter === 'all' || item.cat === currentFilter);
+      const filtered = allItems.filter(item => currentFilter === 'all' || item.cat === currentFilter);
       document.getElementById('totalCount').textContent = `Hiển thị ${filtered.length} hiện vật`;
 
       grid.innerHTML = '';
@@ -514,39 +213,24 @@
         card.innerHTML = `
           <div class="art-thumb">
             <img src="${item.img}" alt="${item.title}" />
-            ${item.isUser ? `<span class="tag-user">Ảnh bạn tải lên</span>` : ''}
-            ${item.isUser ? `<button type="button" class="btn-del" title="Xoá ảnh này"><i class="ri-delete-bin-line"></i></button>` : ''}
           </div>
           <div class="art-body">
             <span class="font-label" style="font-size:10px; color:var(--primary-300);">${item.cat}</span>
             <h3 class="font-heading" style="margin:0.3rem 0 0.15rem; font-size:19px;">${item.title}</h3>
-            <div style="font-size:11.5px; font-style:italic; color:var(--fg-400);">${item.sub}</div>
-            <p style="margin:0.65rem 0 1rem; font-size:12.5px; line-height:1.55; color:var(--fg-200); flex:1;">${item.desc}</p>
+            <div style="font-size:11.5px; font-style:italic; color:var(--fg-400);">${item.sub || ''}</div>
+            <p style="margin:0.65rem 0 1rem; font-size:12.5px; line-height:1.55; color:var(--fg-200); flex:1;">${item.desc || ''}</p>
             <div style="display:flex; justify-content:space-between; align-items:center; font-size:11px; color:var(--fg-400); border-top:1px solid rgba(37,51,39,0.6); padding-top:0.65rem;">
-              <span><i class="ri-map-pin-line"></i> ${item.loc}</span>
+              <span><i class="ri-map-pin-line"></i> ${item.loc || 'Bảo tàng Cơ Tu'}</span>
               <span class="view-detail" style="color:var(--primary-300); font-weight:600; cursor:pointer;">Xem lớn ↗</span>
             </div>
           </div>
         `;
-
         card.querySelector('.art-thumb img').addEventListener('click', () => openModal(item));
         card.querySelector('.view-detail').addEventListener('click', () => openModal(item));
-
-        if (item.isUser) {
-          card.querySelector('.btn-del').addEventListener('click', async (ev) => {
-            ev.stopPropagation();
-            if (confirm(`Xoá "${item.title}" khỏi bộ sưu tập?`)) {
-              await deleteUserItem(item.id);
-              userItems = await loadUserItems();
-              renderGallery();
-            }
-          });
-        }
         grid.appendChild(card);
       });
     }
 
-    // Lọc danh mục
     document.querySelectorAll('#catFilters .filter-pill').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('#catFilters .filter-pill').forEach(b => b.classList.remove('active'));
@@ -556,44 +240,24 @@
       });
     });
 
-    // Ẩn/hiện form tải lên
-    const uploadPanel = document.getElementById('uploadPanel');
-    document.getElementById('toggleFormBtn').addEventListener('click', () => {
-      uploadPanel.style.display = uploadPanel.style.display === 'none' ? 'block' : 'none';
-    });
-
-    // Xuất dữ liệu sao lưu JSON
-    document.getElementById('exportBtn').addEventListener('click', () => {
-      if (!userItems.length) {
-        alert('Bạn chưa tải thêm ảnh mới nào để xuất dữ liệu.');
-        return;
-      }
-      const blob = new Blob([JSON.stringify(userItems, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'bo-suu-tap-cotu.json';
-      a.click();
-      URL.revokeObjectURL(url);
-    });
-
-    // Modal xem chi tiết
     const modal = document.getElementById('imgModal');
     function openModal(item) {
       document.getElementById('modalImg').src = item.img;
       document.getElementById('modalCat').textContent = item.cat;
       document.getElementById('modalTitle').textContent = item.title;
-      document.getElementById('modalSub').textContent = `${item.sub} · ${item.loc}`;
-      document.getElementById('modalDesc').textContent = item.desc;
+      document.getElementById('modalSub').textContent = `${item.sub || ''} · ${item.loc || ''}`;
+      document.getElementById('modalDesc').textContent = item.desc || '';
       modal.classList.add('open');
     }
     document.getElementById('closeModalBtn').addEventListener('click', () => modal.classList.remove('open'));
     modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
 
-    (async () => {
-      userItems = await loadUserItems();
-      renderGallery();
-    })();
+    fetch('collection.json?v=' + Date.now())
+      .then(res => res.json())
+      .then(data => {
+        allItems = data;
+        renderGallery();
+      });
   </script>
 </body>
 </html>
