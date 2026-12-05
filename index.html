@@ -1589,5 +1589,72 @@
     });
   })();
 </script>
+  <audio id="bgMusic" src="nhac-nen.mp3" loop preload="metadata"></audio>
+<script>
+  (function () {
+    const audio = document.getElementById('bgMusic');
+    const btn = document.getElementById('bgmToggleBtn');
+    const icon = document.getElementById('bgmIcon');
+    const label = document.getElementById('bgmLabel');
+    if (!audio || !btn) return;
+
+    const NORMAL_VOL = 0.32;
+    const DUCK_VOL = 0.07;
+    let isPlaying = false;
+    let isDucked = false;
+
+    audio.volume = NORMAL_VOL;
+
+    function syncUi() {
+      if (isPlaying) {
+        icon.className = isDucked ? 'ri-volume-down-line' : 'ri-volume-up-line';
+        label.textContent = 'Đang phát';
+        btn.style.borderColor = 'rgba(245, 201, 107, 0.6)';
+        btn.style.color = 'var(--primary-300)';
+      } else {
+        icon.className = 'ri-volume-mute-line';
+        label.textContent = 'Nhạc nền';
+        btn.style.borderColor = '';
+        btn.style.color = '';
+      }
+    }
+
+    async function toggleMusic() {
+      try {
+        if (!isPlaying) {
+          await audio.play();
+          isPlaying = true;
+        } else {
+          audio.pause();
+          isPlaying = false;
+        }
+        syncUi();
+      } catch (err) {
+        console.warn('Không thể phát nhạc nền:', err);
+      }
+    }
+
+    // Hạ âm lượng nhạc nền khi thuyết minh đang đọc
+    window.setBgmDuck = function (duck) {
+      isDucked = Boolean(duck);
+      audio.volume = isDucked ? DUCK_VOL : NORMAL_VOL;
+      syncUi();
+    };
+
+    btn.addEventListener('click', toggleMusic);
+
+    // Tự khởi động nhẹ nhàng ở tương tác chạm/nhấp đầu tiên nếu muốn
+    const startOnFirstInteract = async () => {
+      if (isPlaying) return;
+      try {
+        await audio.play();
+        isPlaying = true;
+        syncUi();
+      } catch (_) {}
+      document.removeEventListener('pointerdown', startOnFirstInteract);
+    };
+    document.addEventListener('pointerdown', startOnFirstInteract, { once: true });
+  })();
+</script>
 </body>
 </html>
